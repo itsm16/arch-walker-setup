@@ -1,0 +1,55 @@
+force_keyboard_focus = true
+selection_wrap = true
+theme = "omarchy-default"
+additional_theme_location = "~/.config/walker/themes/"
+hide_action_hints = true
+hide_action_hints_dmenu = true
+hide_quick_activation = true
+
+[keybinds]
+quick_activate = []
+
+[placeholders]
+"default" = { input = " Search...", list = "No Results" }
+"desktopapplications" = { input = " Search...", list = "No applications found" }
+"files" = { input = "Search files...", list = "No files found" }
+"symbols" = { input = "Search symbols...", list = "No symbols found" }
+"calc" = { input = "Calculate...", list = "No result" }
+"clipboard" = { input = "Search clipboard...", list = "Clipboard is empty" }
+"websearch" = { input = "Search the web...", list = "No suggestions" }
+"windows" = { input = "Search windows...", list = "No windows found" }
+"wireplumber" = { input = "Search audio devices...", list = "No audio devices found" }
+"bluetooth" = { input = "Search Bluetooth devices...", list = "No Bluetooth devices found" }
+"playerctl" = { input = "Search media players...", list = "No media players found" }
+
+[columns]
+symbols = 1
+
+[providers]
+default = ["desktopapplications", "calc", "websearch"]
+empty = ["desktopapplications"]
+max_results = 256
+
+[[providers.prefixes]]
+prefix = "/"
+provider = "providerlist"
+
+[[providers.prefixes]]
+prefix = "."
+provider = "files"
+
+[[providers.prefixes]]
+prefix = ":"
+provider = "symbols"
+
+[[providers.prefixes]]
+prefix = "="
+provider = "calc"
+
+[[providers.prefixes]]
+prefix = "@"
+provider = "websearch"
+
+[[providers.prefixes]]
+prefix = "$"
+provider = "clipboard"
