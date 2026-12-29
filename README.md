@@ -1,8 +1,8 @@
-# `_` Walker / Omarchy-style Hyprland desktop
+# `_` Walker Hyprland desktop (Arch/CachyOS)
 
 This folder is a snapshot of the custom desktop configs and helper scripts from a CachyOS/Arch Linux machine. It recreates the `_` branded Waybar + Walker TUI menus, Hyprland keybindings, scratchpad, TUI calendar, audio/Wi-Fi/wallpaper/capture menus, and matching GTK/terminal themes.
 
-Walker is the launcher/menu engine; Omarchy is the visual theme/style applied on top.
+Walker is the launcher/menu engine; walker is the visual theme/style applied on top.
 
 ## Where these files can be used
 
@@ -21,18 +21,18 @@ Walker is the launcher/menu engine; Omarchy is the visual theme/style applied on
 - `config/hypr/` — Hyprland Lua config, keybindings, window rules, monitors, autostart, legacy `bringactivetotop.sh` (disabled), lock config.
 - `config/waybar/` — Waybar layout (`_` menu, workspaces, `S` scratchpad, centered clock/calendar click, live media bar, tray, CPU/BT/net/volume) and styling.
 - `config/walker/` — Walker config and four themes:
-  - `omarchy-menu` — main TUI menu
-  - `omarchy-default` — launcher theme
-  - `omarchy-apps` — app-grid theme
-  - `omarchy-calendar` — compact TUI calendar popup
+  - `walker-menu` — main TUI menu
+  - `walker-default` — launcher theme
+  - `walker-apps` — app-grid theme
+  - `walker-calendar` — compact TUI calendar popup
 - `config/mako/`, `config/swayosd/`, `config/gtk-3.0/`, `config/gtk-4.0/`, `config/kitty/`, `config/alacritty/`, `config/ghostty/`, `config/btop/` — notification, OSD, GTK, terminal, and monitor theming.
 - `config/systemd/user/` — `walker.service`, `elephant.service`, plus optional Voxtype/voxmic units.
 - `local/bin/` — custom scripts and helpers:
-  - `omarchy-menu`, `app-launcher`, `walker-close`
+  - `walker-menu`, `app-launcher`, `walker-close`
   - `audio-menu`, `wifi-menu`, `wallpaper-menu`, `capture-menu`, `screenshot`, `screenrecord`, `ocr-select`
   - `media-bar`, `media-ctl` (Waybar MPRIS marquee and playback controls)
   - `scratchpad` (toggles the empty blurred special workspace; does not launch a terminal)
-  - `calendar-menu` (Walker `omarchy-calendar` popup)
+  - `calendar-menu` (Walker `walker-calendar` popup)
   - plus other existing helpers (`hyprlock`, `webapp-*`, `voxmic-gate`, etc.)
 
 Not included: wallpapers, fonts, compiled binaries (`swaybg`, `hyprpaper`, `uv`, `px0`), browser profiles, app data, secrets, or full backup archives.
@@ -160,7 +160,7 @@ On non-Arch distros, install the packaged equivalents; `walker`/`elephant` may n
 
    - In `~/.config/hypr/config/binds.lua`, change `local launchPrefix = "uwsm app -- "` to `local launchPrefix = ""`.
    - In `~/.local/bin/app-launcher`, replace `exec uwsm app -- walker --width 1143 --height 600` with `exec walker --width 1143 --height 600`.
-   - In `~/.local/bin/omarchy-menu`, replace `uwsm stop` shutdown command with your session exit command.
+   - In `~/.local/bin/walker-menu`, replace `uwsm stop` shutdown command with your session exit command.
 
 7. **Enable user services:**
 
@@ -184,9 +184,9 @@ Do not blindly copy over an existing desktop; merge keybinds and autostart with 
 ## Which visual pieces require which software
 
 - **`_` top-left Waybar label, workspaces, `S`, centered clock, tray/CPU/BT/network/volume** → `waybar` + `config/waybar/`
-- **Omarchy grouped menus** (`Super+Alt+Space`) → `config/walker/themes/omarchy-menu` + `local/bin/omarchy-menu` + `walker-bin` + `elephant-bin`
+- **walker grouped menus** (`Super+Alt+Space`) → `config/walker/themes/walker-menu` + `local/bin/walker-menu` + `walker-bin` + `elephant-bin`
 - **App launcher** (`Super+Space`) → Walker default theme + `local/bin/app-launcher`
-- **TUI calendar** (click centered clock) → `local/bin/calendar-menu` + `config/walker/themes/omarchy-calendar`
+- **TUI calendar** (click centered clock) → `local/bin/calendar-menu` + `config/walker/themes/walker-calendar`
 - **Live media bar** (beside the clock) → `local/bin/media-bar`, `local/bin/media-ctl`, `config/waybar/`; follows active MPRIS via `playerctld`
 - **Scratchpad `S`** → empty special workspace toggled by `Super+S` / `local/bin/scratchpad`; `Super+Alt+S` moves the focused window into it
 - **Hyprland binds/rules/window behavior** → `config/hypr/`
@@ -204,7 +204,7 @@ Do not blindly copy over an existing desktop; merge keybinds and autostart with 
 - The scratchpad is an empty blurred special workspace toggled by `Super+S` and the Waybar `S` button; it does not launch a terminal. Use `Super+Alt+S` to move the focused window into it.
 - The calendar popup uses `LC_ALL=C cal --color=never -3` with the gaps between the three month columns doubled from two to four spaces (68 columns wide), so the months stay clearly separated in the 884x403 popup.
 - Scrolling on the Waybar workspace indicators switches desktops back and forth via Waybar's `enable-bar-scroll` workspace cycling (previous/next existing workspace); clicking a workspace still activates it.
-- Standard Walker surfaces (app launcher, clipboard/window/Bluetooth pickers, Aether menus) use `--width 1143 --height 600` with `propagate-natural-height/width` disabled in the `omarchy-default`, `omarchy-menu`, and `omarchy-apps` layouts so content changes never resize the window. The calendar stays fixed at 884x403; input-only prompts stay compact. TUI text is 15.6px (14.3px for error text), 30% above the original 12px/11px.
+- Standard Walker surfaces (app launcher, clipboard/window/Bluetooth pickers, Aether menus) use `--width 1143 --height 600` with `propagate-natural-height/width` disabled in the `walker-default`, `walker-menu`, and `walker-apps` layouts so content changes never resize the window. The calendar stays fixed at 884x403; input-only prompts stay compact. TUI text is 15.6px (14.3px for error text), 30% above the original 12px/11px.
 - Wallpapers, fonts, and compiled binaries are **not** in this folder; add your own images/fonts and update paths.
 - This snapshot was taken from a single-monitor setup (`DP-2`, 1920x1080, Quadro T1000). Multi-monitor, different DPI, NVIDIA, Bluetooth, and audio device quirks will need local adjustment.
 - No installer is included; the commands above are a manual deployment guide.
@@ -216,10 +216,10 @@ The following Walker menus have been tested on this system:
 | Menu | Keybind / Trigger | Status | Notes |
 | --- | --- | --- | --- |
 | App launcher | `Super+Space` | **Tested** | Opens Walker default theme on main workspace |
-| Omarchy menu | `Super+Alt+Space` | **Tested** | Main Omarchy TUI menu |
+| walker menu | `Super+Alt+Space` | **Tested** | Main walker TUI menu |
 | Sound / Audio | Waybar volume + `audio-menu` | **Tested** | GTK4 TUI popup (not Walker dmenu) |
-| Calendar | Waybar centered clock click | **Tested** | `omarchy-calendar` popup |
-| Todo list | `Super+Ctrl+T`, `Super+Ctrl+N` | **Tested** | Walker `omarchy-menu` overlay |
+| Calendar | Waybar centered clock click | **Tested** | `walker-calendar` popup |
+| Todo list | `Super+Ctrl+T`, `Super+Ctrl+N` | **Tested** | Walker `walker-menu` overlay |
 
 The following Walker menus are **NOT fully tested** — use with caution:
 
@@ -230,7 +230,7 @@ The following Walker menus are **NOT fully tested** — use with caution:
 | Bluetooth | Walker Bluetooth picker | **Not supported** | Bluetooth provider may not be installed |
 | Capture | Capture menu | **Not tested** | Screenshot/screenrecord/OCR/color picker |
 | Keybinds | `Super+K` | **Not tested** | Lists Hyprland keybinds |
-| Omarchy AUR | Install → AUR menu | **Not tested** | Requires `yay` |
+| walker AUR | Install → AUR menu | **Not tested** | Requires `yay` |
 
 ### Known issue: Walker menus reopen scratchpad after Enter
 
@@ -240,7 +240,7 @@ If you click `S` on Waybar to leave scratchpad, then immediately open a Walker m
 
 **Workarounds:**
 1. **Wait 1-2 seconds** after clicking `S` on Waybar before opening any Walker menu
-2. **Use keybinds instead of Waybar buttons** (`Super+Space` for app, `Super+Ctrl+T` for todo, `Super+Alt+Space` for Omarchy menu)
+2. **Use keybinds instead of Waybar buttons** (`Super+Space` for app, `Super+Ctrl+T` for todo, `Super+Alt+Space` for walker menu)
 3. **Open Walker first, then toggle scratchpad** — don't leave scratchpad and immediately open Walker
 
 ## Recent changes (this session)
@@ -252,7 +252,7 @@ If you click `S` on Waybar to leave scratchpad, then immediately open a Walker m
 - `Super+K` now opens `~/.local/bin/keybinds-menu` (Walker overlay listing all keybinds) instead of `kitty -e 'hyprctl binds | less'`. Same full-screen overlay style as Super+Space.
 
 ### `local/bin/keybinds-menu` (new)
-- Script that lists all Hyprland keybinds via `hyprctl binds` into Walker (`--dmenu`), themed `omarchy-menu`, `1143x600`. Closes walker/clipboard menu if already open (single overlay rule).
+- Script that lists all Hyprland keybinds via `hyprctl binds` into Walker (`--dmenu`), themed `walker-menu`, `1143x600`. Closes walker/clipboard menu if already open (single overlay rule).
 
 ### `local/bin/app-launcher` (Super+Space)
 - Added: starts `walker --gapplication-service` first if not running, then launches walker window. Fixes "stuck on loading" when Super+Space was pressed before the walker service existed.
@@ -272,7 +272,7 @@ Only **one overlay** (Walker dmenu or audio-menu) is open at a time. Every menu 
 
 | When opening | Closes first |
 | --- | --- |
-| Any Walker dmenu (todo, app, calendar, wallpaper, capture, wifi, keybinds, omarchy-menu, omarchy-aur) | Any existing Walker dmenu + audio-menu |
+| Any Walker dmenu (todo, app, calendar, wallpaper, capture, wifi, keybinds, walker-menu, walker-aur) | Any existing Walker dmenu + audio-menu |
 | audio-menu (sound) | Any existing Walker dmenu + clipboard-menu |
 
 This means you cannot have audio-menu open and then open calendar-menu — audio-menu will close first. Similarly, opening any Walker menu closes audio-menu if it was open.
@@ -289,5 +289,5 @@ This means you cannot have audio-menu open and then open calendar-menu — audio
 - Single-overlay rule applies: opening any todo menu closes clipboard-menu/walker if open.
 
 ### AUR installer (new)
-- `local/bin/omarchy-aur` — Walker dmenu AUR installer. Open via **Install → AUR** in the Omarchy menu (`Super+Alt+Space`). Loops so you can search again without closing: type → see results → select to install (in kitty) or search again. Requires `yay`.
+- `local/bin/walker-aur` — Walker dmenu AUR installer. Open via **Install → AUR** in the walker menu (`Super+Alt+Space`). Loops so you can search again without closing: type → see results → select to install (in kitty) or search again. Requires `yay`.
 - Single-overlay rule applies: closing clipboard-menu/walker if open.
